@@ -80,6 +80,9 @@ export default async function BookedPage({ params, searchParams }: Props) {
       <PageTitle title="Booking saved" />
       <div className="grid max-w-3xl gap-block">
         <Notice tone="success" label="Saved" role="status">
+          {/* Usability fix (W6): a tester did not see clearly that the booking was confirmed, so the
+              notice now starts with the booked time, large, before the general sentence. */}
+          <p className="font-heading text-xl font-extrabold">Your place is reserved for {formatSlotTime(slot.startsAt)}.</p>
           {/* "Your booking is saved." and the made-up-data notice: src/content/campus-cycle.ts. */}
           <p className="font-semibold">{BOOKING_CONFIRMATION}</p>
           {inAccount && (
