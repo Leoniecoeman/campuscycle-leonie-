@@ -123,7 +123,17 @@ export default async function ClinicPage({ params }: Props) {
           <section aria-labelledby="about" className="grid gap-3">
             <h2 id="about" className="text-2xl">About the clinic</h2>
             <p className="max-w-(--container-reading)">{clinic.summary}</p>
-            {/* W5: show the clinic's "What to bring" list here, the same way this page shows its prices below. */}
+            {/* W5: the clinic's "What to bring" list, one item per row, filled in on the admin screen. */}
+            {clinic.whatToBring && clinic.whatToBring.length > 0 && (
+              <>
+                <h3 className="text-xl">What to bring</h3>
+                <ul className="grid max-w-(--container-reading) list-disc gap-1 pl-5">
+                  {clinic.whatToBring.map((row, index) => (
+                    <li key={row.id ?? index}>{row.item}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
 
           {repairs.length > 0 && (
